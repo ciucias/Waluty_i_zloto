@@ -1,0 +1,58 @@
+expression fxPobierzZloto = ```
+		(DataOd as text, DataDo as text) =>
+		let
+		    // 1. dynamiczny link do API 
+		    Url = "http://api.nbp.pl/api/cenyzlota/" & DataOd & "/" & DataDo & "/?format=json",
+		    
+		    // 2. Pobranie danych z sieci, plik JSON
+		    Zrodlo = Json.Document(Web.Contents(Url)),
+		    
+		    // 3. Konwertujemy liste na tabelę
+		    Tabela = Table.FromList(Zrodlo, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+		    
+		    // 4. Rozwijamy kolumny (wyciągamy datę i cenę z wierszy JSON)
+		    RozwinieteKolumny = Table.ExpandRecordColumn(Tabela, "Column1", {"data", "cena"}, {"Data", "Cena_PLN"}),
+		    
+		    // 5. Ustawiamy poprawne typy danych
+		    ZmienioneTypy = Table.TransformColumnTypes(RozwinieteKolumny,{{"Data", type date}, {"Cena_PLN", type number}})
+		in
+		    ZmienioneTypy
+		```
+	lineageTag: c774931d-b616-498c-ad8b-f4397b05fd64
+
+	annotation PBI_NavigationStepName = Nawigacja
+
+	annotation PBI_ResultType = Function
+
+expression fxPobierzWalute = ```
+		(KodWaluty as text, DataOd as text, DataDo as text) =>
+		let
+		    // 1. dynamiczny link 3 zmienne
+		    Url = "http://api.nbp.pl/api/exchangerates/rates/a/" & KodWaluty & "/" & DataOd & "/" & DataDo & "/?format=json",
+		    
+		    // 2. Pobieramy JSON
+		    Zrodlo = Json.Document(Web.Contents(Url)),
+		    
+		    // 3. Wchodzimy w głąb pliku JSON (do listy o nazwie "rates")
+		    ListaKursow = Zrodlo[rates],
+		    
+		    // 4. Konwertujemy na tabele
+		    Tabela = Table.FromList(ListaKursow, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+		    
+		    // 5. Rozwijamy datę i kurs
+		    RozwinieteKolumny = Table.ExpandRecordColumn(Tabela, "Column1", {"effectiveDate", "mid"}, {"Data", "Kurs_PLN"}),
+		    
+		    // 6. Dodajemy nową kolumnę, w której zapisujemy nazwę waluty (Wielkie litery)
+		    DodanyKodWaluty = Table.AddColumn(RozwinieteKolumny, "Kod_Waluty", each Text.Upper(KodWaluty)),
+		    
+		    // 7. Ustawiamy typy danych
+		    ZmienioneTypy = Table.TransformColumnTypes(DodanyKodWaluty,{{"Data", type date}, {"Kurs_PLN", type number}, {"Kod_Waluty", type text}})
+		in
+		    ZmienioneTypy
+		```
+	lineageTag: 5f2bc5ed-187a-4f7c-8dff-6ddd63cad865
+
+	annotation PBI_NavigationStepName = Nawigacja
+
+	annotation PBI_ResultType = Function
+

@@ -1,0 +1,26 @@
+table Budzet_PLN
+	lineageTag: 0cd84dd5-adeb-4bb6-87bf-ac466b0ce949
+
+	measure 'Budzet_PLN — wartość' = SELECTEDVALUE('Budzet_PLN'[Budzet_PLN], 10000)
+		formatString: 0
+		lineageTag: 43d13826-b3ea-48c9-90f2-dddbbcbf7854
+
+	column Budzet_PLN
+		formatString: 0
+		lineageTag: c600c368-3e4b-4a13-823e-8ab5a5fe6128
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition Budzet_PLN = calculated
+		mode: import
+		source = GENERATESERIES(1000, 50000, 1000)
+
+	annotation PBI_Id = a4982fb95dfc4ca9b1fdf48cbb7e8520
+

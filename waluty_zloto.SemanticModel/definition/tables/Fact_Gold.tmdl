@@ -1,0 +1,41 @@
+table Fact_Gold
+	lineageTag: 10c3d139-6428-430c-bc52-05b685fd4bc9
+
+	column Data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2ec6336b-9a07-4f64-8d59-4a83e4f314f3
+		summarizeBy: none
+		sourceColumn: Data
+
+		variation Odmiana
+			isDefault
+			relationship: 6b2eb29f-4561-4f16-aafd-f7908c5bba28
+			defaultHierarchy: LocalDateTable_e403b462-53a9-4040-b204-340533fc4b19.'Hierarchia dat'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Cena_PLN
+		dataType: double
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: a8f4bffb-278a-49f2-aaf5-127c3e2f4f7f
+		summarizeBy: sum
+		sourceColumn: Cena_PLN
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Gold = m
+		mode: import
+		source =
+				let
+				    Źródło = fxPobierzZloto("2025-01-01", "2025-12-31"),
+				    #"Zmieniono typ" = Table.TransformColumnTypes(Źródło,{{"Data", type date}})
+				in
+				    #"Zmieniono typ"
+
+	annotation PBI_NavigationStepName = Nawigacja
+
+	annotation PBI_ResultType = Table
+

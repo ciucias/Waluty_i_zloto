@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 485,
+            "y": 427
+          },
+          "nodeIndex": "Fact_Currencies",
+          "nodeLineageTag": "ba597cc8-38a3-462c-a698-1ea522f91e72",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 817,
+            "y": 267
+          },
+          "nodeIndex": "Fact_Gold",
+          "nodeLineageTag": "10c3d139-6428-430c-bc52-05b685fd4bc9",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 482,
+            "y": 0
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "bcd361bd-b621-4e9a-8645-bfe6d0bb8829",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 963,
+            "y": 511
+          },
+          "nodeIndex": "Currency",
+          "nodeLineageTag": "836d20e3-f204-4fa8-9ac6-14447bcd618e",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 123,
+            "y": 95
+          },
+          "nodeIndex": "_Miary",
+          "nodeLineageTag": "98405c61-1a1b-44a8-bb1b-a9920809d766",
+          "size": {
+            "height": 391,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 987,
+            "y": 0
+          },
+          "nodeIndex": "Budzet_PLN",
+          "nodeLineageTag": "0cd84dd5-adeb-4bb6-87bf-ac466b0ce949",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Wszystkie tabele",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Wszystkie tabele",
+  "defaultDiagram": "Wszystkie tabele"
+}

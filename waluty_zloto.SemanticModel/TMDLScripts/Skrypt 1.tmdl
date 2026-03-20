@@ -1,0 +1,53 @@
+createOrReplace
+
+	table Fact_Currencies
+		lineageTag: ba597cc8-38a3-462c-a698-1ea522f91e72
+
+		column Data
+			dataType: dateTime
+			formatString: Long Date
+			lineageTag: 4b4a22b4-d643-4d25-9ea7-2191900c44b7
+			summarizeBy: none
+			sourceColumn: Data
+
+			annotation SummarizationSetBy = Automatic
+
+			annotation UnderlyingDateTimeDataType = Date
+
+		column Kurs_PLN
+			dataType: decimal
+			formatString: #,0.###############\ "zł";-#,0.###############\ "zł";#,0.###############\ "zł"
+			lineageTag: c7d1afdf-7b52-44e8-8f0b-7ac8516d493e
+			summarizeBy: sum
+			sourceColumn: Kurs_PLN
+
+			annotation SummarizationSetBy = Automatic
+
+			annotation PBI_FormatHint = {"currencyCulture":"pl-PL"}
+
+		column Kod_Waluty
+			dataType: string
+			lineageTag: 9db5641c-117f-48a7-842d-236a3c5621a0
+			summarizeBy: none
+			sourceColumn: Kod_Waluty
+
+			annotation SummarizationSetBy = Automatic
+
+		partition Fact_Currencies = m
+			mode: import
+			source =
+					let
+					    Źródło = {"usd", "eur", "chf", "gbp"},
+					    #"Przekonwertowane na tabelę" = Table.FromList(Źródło, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+					    #"Zmieniono nazwy kolumn" = Table.RenameColumns(#"Przekonwertowane na tabelę",{{"Column1", "KodWaluty"}}),
+					    #"Wywołana funkcja niestandardowa" = Table.AddColumn(#"Zmieniono nazwy kolumn", "PobraneDane", each fxPobierzWalute([KodWaluty], "2025-01-01", "2025-12-31")),
+					    #"Rozwinięty element PobraneDane" = Table.ExpandTableColumn(#"Wywołana funkcja niestandardowa", "PobraneDane", {"Data", "Kurs_PLN", "Kod_Waluty"}, {"Data", "Kurs_PLN", "Kod_Waluty"}),
+					    #"Usunięto kolumny" = Table.RemoveColumns(#"Rozwinięty element PobraneDane",{"KodWaluty"}),
+					    #"Zmieniono typ" = Table.TransformColumnTypes(#"Usunięto kolumny",{{"Kurs_PLN", Currency.Type}, {"Data", type date}})
+					in
+					    #"Zmieniono typ"
+
+		annotation PBI_NavigationStepName = Nawigacja
+
+		annotation PBI_ResultType = Table
+

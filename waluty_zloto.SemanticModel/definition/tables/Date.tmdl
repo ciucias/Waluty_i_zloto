@@ -1,0 +1,22 @@
+table Date
+	lineageTag: bcd361bd-b621-4e9a-8645-bfe6d0bb8829
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: Long Date
+		lineageTag: 97523c3a-d64e-4a9c-bf13-b736e46fcdb2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Date = calculated
+		mode: import
+		source = CALENDAR(DATE(2025, 1, 1), DATE(2025, 12, 31))
+
+	annotation PBI_Id = 03ee03c1615d44a89a05dfb746b46934
+

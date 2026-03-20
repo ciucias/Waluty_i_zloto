@@ -1,0 +1,78 @@
+table _Miary
+	lineageTag: 98405c61-1a1b-44a8-bb1b-a9920809d766
+
+	measure Zloto_PLN = AVERAGE(Fact_Gold[Cena_PLN])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: b4a9c783-0a6f-425e-ba10-d8e4d90d4451
+
+	measure Kurs_Waluty = AVERAGE(Fact_Currencies[Kurs_PLN])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: dc69f225-b79b-4fb4-b22b-0e00a2a2b724
+
+	measure Zloto_w_Walucie = DIVIDE([Zloto_PLN], [Kurs_Waluty])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: f23ca199-e7fe-40e2-b87f-bd9191ac9ca9
+
+	measure Tytul_Wykresu_zloto =
+			
+			"Cena 1g złota w " & SELECTEDVALUE(Currency[Kod_Waluty], "wybranej walucie")
+		lineageTag: 71de853c-13b5-41b1-9a9a-8a4c508d0239
+
+	measure Tytul_Osi_Y =
+			
+			"Cena (" & SELECTEDVALUE(Currency[Kod_Waluty], "waluta") & ")"
+		lineageTag: 41b76c61-3337-4e27-a83b-9ff75e05d52f
+
+	measure Sila_PLN = DIVIDE(1, [Kurs_Waluty])
+		lineageTag: 9785f598-ad0c-416c-81d0-643362a3bd88
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Tytul_Wykresu_waluty =
+			
+			"Cena 1zł w " & SELECTEDVALUE(Currency[Kod_Waluty], "wybranej walucie")
+		lineageTag: d4834797-931f-4310-8a23-e8fe75a9b898
+
+	measure Zloto_Do_Kupienia_Gramy =
+			
+			DIVIDE([Budzet_PLN — wartość], [Zloto_PLN])
+		lineageTag: eaa69f07-5878-4c20-b376-be17deb1e334
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Opis_Dymka = ```
+			
+			"Dnia " & FORMAT(SELECTEDVALUE('Date'[Date]), "dd.MM.yyyy") & 
+			" 1 gram złota kosztował " & ROUND([Zloto_w_Walucie], 2) & " " & SELECTEDVALUE(Currency[Kod_Waluty], "") & ". " & 
+			"Cena bazowa NBP wynosiła " & ROUND([Zloto_PLN], 2) & " PLN, a kurs wymiany wynosił " & ROUND([Kurs_Waluty], 4) & " PLN."
+			```
+		lineageTag: 78da6e57-6445-4f2c-b3b6-46e515b4498e
+
+	measure Opis_Waluty = "Dnia " & FORMAT(SELECTEDVALUE('Date'[Date]), "dd.MM.yyyy") & " 1 PLN kosztował " &  ROUND([Sila_PLN],4) &  SELECTEDVALUE('Currency'[Kod_Waluty]) & "."
+		lineageTag: 620ebb14-0af7-488e-a309-5de01ade202e
+
+	measure Dymek_Zloto_PLN = "Dnia " & FORMAT(SELECTEDVALUE('Date'[Date]), "dd.mm.yyyy") & " za " & SELECTEDVALUE(Budzet_PLN[Budzet_PLN]) & "PLN mozna było kupić " & ROUND([Zloto_Do_Kupienia_Gramy],4) & " gram złota."
+		lineageTag: 8ef88741-1da9-4af6-b214-d67bdc23e19a
+
+	column 'Kolumna 1'
+		dataType: string
+		isHidden
+		lineageTag: 066bfba0-9349-4d37-b019-63f31990fd9b
+		summarizeBy: none
+		sourceColumn: Kolumna 1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Miary = m
+		mode: import
+		source =
+				let
+				    Źródło = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Kolumna 1" = _t]),
+				    #"Zmieniono typ" = Table.TransformColumnTypes(Źródło,{{"Kolumna 1", type text}})
+				in
+				    #"Zmieniono typ"
+
+	annotation PBI_ResultType = Table
+

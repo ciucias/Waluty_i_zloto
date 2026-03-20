@@ -1,0 +1,20 @@
+relationship 6b2eb29f-4561-4f16-aafd-f7908c5bba28
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact_Gold.Data
+	toColumn: LocalDateTable_e403b462-53a9-4040-b204-340533fc4b19.Date
+
+relationship a8e446f3-8ed8-d6f4-5bda-5c7c44f76a5e
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Date.Date
+	toColumn: Fact_Gold.Data
+
+relationship 04356e35-8b88-c345-181b-4804f2b47f41
+	crossFilteringBehavior: bothDirections
+	fromColumn: Fact_Currencies.Data
+	toColumn: Date.Date
+
+relationship f011df51-3187-4781-178d-201cf8354637
+	fromColumn: Fact_Currencies.Kod_Waluty
+	toColumn: Currency.Kod_Waluty
+

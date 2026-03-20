@@ -1,0 +1,25 @@
+model Model
+	culture: pl-PL
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pl-PL
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["fxPobierzZloto","fxPobierzWalute","Fact_Gold","Fact_Currencies","_Miary"]
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","TMDLView_Desktop","DevMode"]
+
+ref table Fact_Gold
+ref table DateTableTemplate_de37efb2-51a3-4acb-8411-8e3d151da33d
+ref table LocalDateTable_e403b462-53a9-4040-b204-340533fc4b19
+ref table Fact_Currencies
+ref table Date
+ref table Currency
+ref table _Miary
+ref table Budzet_PLN
+
+ref cultureInfo pl-PL
+

@@ -1,0 +1,17 @@
+table Currency
+	lineageTag: 836d20e3-f204-4fa8-9ac6-14447bcd618e
+
+	column Kod_Waluty
+		lineageTag: e08fb394-b17a-4dad-a4da-ee86faebb263
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Fact_Currencies[Kod_Waluty]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Currency = calculated
+		mode: import
+		source = DISTINCT(Fact_Currencies[Kod_Waluty])
+
+	annotation PBI_Id = 888913aecd9e4e73a8cc380b29959d8f
+
