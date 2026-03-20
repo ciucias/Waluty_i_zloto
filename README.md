@@ -37,7 +37,7 @@ Projekt opiera się na relacyjnym modelu danych (zbliżonym do schematu gwiazdy)
 
 * Parametry: Budzet_PLN – tabela, obsługująca suwak na raporcie.
 
-Miary DAX (_Miary): Oddzielny folder/tabela przechowująca wszystkie kalkulacje DAX, co zapewnia porządek w modelu (m.in. dynamiczne tytuły, miary do dymków, przeliczenia walutowe).
+* Miary DAX (_Miary): Oddzielny folder/tabela przechowująca wszystkie kalkulacje DAX, co zapewnia porządek w modelu (m.in. dynamiczne tytuły, miary do dymków, przeliczenia walutowe).
 
 ## Jak korzystać z raportu?
 1. Wybierz interesującą Cię walutę z lewego panelu (np. USD).
